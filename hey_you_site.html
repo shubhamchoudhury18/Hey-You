@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f5">
+<title>Hey, you! 🌷</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px 14px;display:grid;place-items:center;overflow-x:hidden;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#604c54;background:linear-gradient(145deg,#fff1f4,#fffaf2 55%,#ffeef1)}
+.card{width:100%;max-width:500px;background:#fff;border:1px solid #f4dce3;border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 18px 55px #aa697c26}
+.progress{height:6px;background:#f9e8ec;border-radius:9px;overflow:hidden;margin-bottom:22px}
+.bar{height:100%;width:0;background:#e58ca8;transition:width .4s}
+h1{font-size:2.5rem;color:#87576b;margin:10px 0}
+h2{font-size:1.55rem;color:#87576b;margin:10px 0}
+p{line-height:1.7;color:#7d676f;margin:12px 0}
+.emoji{font-size:3.2rem;display:block;margin:6px 0;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.screen{display:none}.screen.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.note{background:#fff6f4;border:1px dashed #eab6c6;border-radius:18px;padding:6px 15px;margin:16px 0}
+button{font:inherit;font-weight:700;border:1px solid #f0d3db;border-radius:999px;padding:12px 20px;min-height:46px;cursor:pointer;background:#fff4f2;color:#805d6b;transition:transform .15s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #a65e7c;outline-offset:2px}
+.primary{background:#d9718f;border-color:#d9718f;color:#fff}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.link{background:none;border:0;text-decoration:underline;font-weight:400;margin-top:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.row button{border-radius:16px;padding:12px 8px}
+.row button.sel{background:#fbdbe4;border-color:#c9637f}
+.small{font-size:.83rem;color:#9a7f89}
+.out{min-height:52px;font-weight:700;color:#87576b}
+textarea{width:100%;min-height:120px;font:inherit;font-size:16px;color:#604c54;border:1px solid #f0d3db;border-radius:16px;padding:12px;background:#fffafa}
+.confetti{position:fixed;top:-30px;pointer-events:none;font-size:20px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;animation:float 9s ease-in-out infinite}
+.bg i:nth-child(1){width:190px;height:190px;background:#ffd3df;top:-60px;left:-60px}
+.bg i:nth-child(2){width:90px;height:90px;border:14px solid #f9c5d3;top:11%;right:-25px;animation-delay:-3s}
+.bg i:nth-child(3){width:60px;height:60px;background:#ffe3c4;top:46%;left:4%;animation-delay:-5s}
+.bg i:nth-child(4){width:230px;height:230px;background:#e9dcfa;bottom:-90px;right:-80px;animation-delay:-2s}
+.bg i:nth-child(5){width:120px;height:120px;border:16px solid #ffe0b8;bottom:6%;left:-45px;animation-delay:-6s}
+.bg i:nth-child(6){width:42px;height:42px;background:#d5ecdf;top:70%;right:9%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-18px)}}
+.wrap{width:100%;max-width:500px}
+.cats{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:10px}
+.cat{background:none;border:0;padding:0;width:84px;flex:none}
+.cat svg{display:block;width:100%;transform-origin:50% 100%;animation:dance .9s ease-in-out infinite alternate}
+.cat + .say + .cat svg{animation-delay:-.9s}
+@keyframes dance{from{transform:rotate(-10deg)}to{transform:rotate(10deg) translateY(-6px)}}
+.say{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:#87576b;margin:0 0 18px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<main class="card">
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<section class="screen on" id="start">
+<span class="emoji">💌</span>
+<h1>Hey, you!</h1>
+<p>Main simple "hey" bhi bhej sakta tha... but nahi, mujhe poori website banani thi. 😂</p>
+<div class="note"><p>Relax, this is not a proposal. No background music, no slow motion. Bas ek friendly hello. 🤞</p></div>
+<p class="small">Takes about 2 minutes. Attendance nahi lagegi, promise.</p>
+<div class="stack"><button class="primary" data-go="intro">Okay, dikhao 👀</button></div>
+</section>
+
+<section class="screen" id="intro">
+<span class="emoji">🙋‍♂️</span>
+<h2>Website kyun? 🤔</h2>
+<p>Insta pe thoda serious ho gaya tha. Socha, yahan apni normal side bhi dikha doon. 😄</p>
+<p>Chat mein sirf text hota hai. Yahan games hain, bekaar jokes hain, aur do dancing billiyan bhi. 🐱</p>
+<div class="note"><p>Think of this as a trailer: thodi si masti, zero drama. Baaki aap decide karo.</p></div>
+<div class="stack"><button class="primary" data-go="hair">Aage? 🌸</button></div>
+</section>
+
+<section class="screen" id="hair">
+<span class="emoji">🌺</span>
+<h2>Ek chhota sa compliment</h2>
+<p>Your hair is really pretty, especially those red ends. Kaafi cool lagta hai. ✨</p>
+<div class="note"><p>Bas, compliment quota over. Isse zyada bolunga toh khud hi awkward ho jaunga. 🙈</p></div>
+<div class="stack"><button class="primary" data-go="game">Theek hai, next 😄</button></div>
+</section>
+
+<section class="screen" id="game">
+<span class="emoji">🎮</span>
+<h2>Quick round: this or that</h2>
+<p class="small">Koi wrong answer nahi hai. Okay, maybe ek hai. 👀</p>
+<div class="row" data-q="Drink"><button>☕ Chai</button><button>🥤 Cold coffee</button></div>
+<div class="row" data-q="Holiday plan"><button>😴 Sona</button><button>🧳 Ghoomna</button></div>
+<div class="row" data-q="Snack"><button>🥟 Momos</button><button>🍔 Vada pav</button></div>
+<div class="row" data-q="Exam style"><button>📚 Poore sem padhai</button><button>🔥 One night before</button></div>
+<p class="out" id="reaction" aria-live="polite"></p>
+<div class="stack"><button class="primary" data-go="kit">Next 🎁</button></div>
+</section>
+
+<section class="screen" id="kit">
+<span class="emoji">🎒</span>
+<h2>Holiday survival kit</h2>
+<p>Ek mahine ki chutti hai. Bore ho jao toh yahan se ek idea utha lena.</p>
+<p class="out" id="idea" aria-live="polite">Button dabao 👇</p>
+<div class="stack"><button id="ideaBtn">🎲 Give me an idea</button></div>
+<p class="out" id="joke" aria-live="polite"></p>
+<div class="stack"><button id="jokeBtn">😂 Ek bekaar joke sunao</button>
+<button class="primary" data-go="ask">Last page 🌷</button></div>
+</section>
+
+<section class="screen" id="ask">
+<span class="emoji">🧸</span>
+<h2>Toh... friends?</h2>
+<p>Would you be okay with talking sometime and starting with a simple friendship?</p>
+<div class="stack">
+<button class="primary" data-answer="yes">Yeah, why not 😊</button>
+<button data-answer="slow">Maybe, dheere dheere 🐢</button>
+<button data-answer="no">No, thank you 🙂</button>
+</div>
+<p class="small">Teeno answers bilkul okay hain. Seriously. 🤍</p>
+</section>
+
+<section class="screen" id="end">
+<span class="emoji" id="endEmoji"></span>
+<h2 id="endTitle"></h2>
+<p id="endText"></p>
+<div id="replyBox">
+<p class="small">Reply bhejna ho toh yeh ready hai. Edit karo, copy karo, aur chat mein paste kar do. Kuch bhi apne aap send nahi hota.</p>
+<textarea id="reply" aria-label="Your reply"></textarea>
+<div class="stack"><button class="primary" id="copyBtn">📋 Copy reply</button></div>
+<p class="small" id="copied" aria-live="polite"></p>
+</div>
+<button class="link" data-go="start">Shuru se dekho</button>
+</section>
+</main>
+<div class="cats">
+<button class="cat" aria-label="Orange cat"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path d="M76 92q22-4 15-28" fill="none" stroke="#f6b673" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="50" cy="84" rx="27" ry="23" fill="#f6b673"/>
+<path d="M20 40L22 8l22 18zM80 40L78 8 56 26z" fill="#f6b673"/>
+<circle cx="50" cy="46" r="31" fill="#f6b673"/>
+<path d="M33 43q6-8 12 0M55 43q6-8 12 0M42 56q4 6 8 0q4 6 8 0" fill="none" stroke="#4d3a42" stroke-width="3" stroke-linecap="round"/>
+<path d="M28 54L8 50M28 60L9 63M72 54l20-4M72 60l19 3" stroke="#4d3a42" stroke-width="1.5"/>
+<ellipse cx="38" cy="104" rx="10" ry="6" fill="#f6b673"/><ellipse cx="62" cy="104" rx="10" ry="6" fill="#f6b673"/>
+</svg></button>
+<p class="say" id="say" aria-live="polite">Billi ko tap karo 🐾</p>
+<button class="cat" aria-label="Grey cat"><svg viewBox="0 0 100 110" aria-hidden="true">
+<path d="M76 92q22-4 15-28" fill="none" stroke="#b9aecb" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="50" cy="84" rx="27" ry="23" fill="#b9aecb"/>
+<path d="M20 40L22 8l22 18zM80 40L78 8 56 26z" fill="#b9aecb"/>
+<circle cx="50" cy="46" r="31" fill="#b9aecb"/>
+<path d="M33 43q6-8 12 0M55 43q6-8 12 0M42 56q4 6 8 0q4 6 8 0" fill="none" stroke="#4d3a42" stroke-width="3" stroke-linecap="round"/>
+<path d="M28 54L8 50M28 60L9 63M72 54l20-4M72 60l19 3" stroke="#4d3a42" stroke-width="1.5"/>
+<ellipse cx="38" cy="104" rx="10" ry="6" fill="#b9aecb"/><ellipse cx="62" cy="104" rx="10" ry="6" fill="#b9aecb"/>
+</svg></button>
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const steps = ['start','intro','hair','game','kit','ask','end'];
+const picks = {};
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  $('bar').style.width = (steps.indexOf(id) / (steps.length - 1) * 100) + '%';
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+
+const reactions = {
+  '☕ Chai':'Chai team! Solid choice. ☕',
+  '🥤 Cold coffee':'Cold coffee? Classy. 😎',
+  '😴 Sona':'Sona is not laziness, it is recovery. 😴',
+  '🧳 Ghoomna':'Ghoomne wale log, photos toh banti hain. 📸',
+  '🥟 Momos':'Momos ki chutney se darr nahi lagta? 🌶️',
+  '🍔 Vada pav':'Vada pav. Respect. 🫡',
+  '📚 Poore sem padhai':'Wait, aise log sach mein hote hain? 😳',
+  '🔥 One night before':'Same energy. Last night hi asli semester hai. 😂'
+};
+document.querySelectorAll('.row').forEach(row => {
+  row.querySelectorAll('button').forEach(btn => {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.onclick = () => {
+      row.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('sel', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      picks[row.dataset.q] = btn.textContent;
+      $('reaction').textContent = reactions[btn.textContent];
+    };
+  });
+});
+
+function cycler(btn, out, list){
+  let i = 0;
+  $(btn).onclick = () => { $(out).textContent = list[i++ % list.length]; };
+}
+cycler('ideaBtn','idea',[
+  '🎬 Ek movie dekho jo sab ne dekhi hai except you.',
+  '🍳 Koi nayi recipe try karo. Fire brigade ka number paas rakhna.',
+  '🎧 10 gaanon ki ek "chutti playlist" banao.',
+  '🌅 Ek din jaldi uthke sunrise dekho. Sirf ek din.',
+  '📖 Woh book uthao jo "kabhi padhunga" list mein hai.',
+  '💻 Free online course se koi nayi skill try karo.',
+  '🧹 Phone gallery saaf karo. 4000 screenshots wait kar rahe hain.'
+]);
+cycler('jokeBtn','joke',[
+  'Exam ke baad answers discuss karne wale log: shaanti ke dushman. 😤',
+  'Meri study plan aur meri neend ki ladai hui. Neend undefeated hai. 🏆',
+  '"Bas 5 minute aur" bolke maine poori subah donate kar di. ⏰',
+  'Syllabus dekha, syllabus ne mujhe dekha, dono chup ho gaye. 📚'
+]);
+
+const endings = {
+  yes:{e:'🎉',t:'Yay, sahi hai! 😄',p:'Toh simple rakhte hain. Normal baatein, no pressure to be interesting 24x7.',r:'Okay, website dekh li 😄 Sure, we can talk!'},
+  slow:{e:'🐢',t:'Dheere dheere is perfect',p:'Koi jaldi nahi hai. Jab mann ho, ek "hi" kaafi hai.',r:'Website dekh li 🙂 We can talk, but slowly.'},
+  no:{e:'🌷',t:"That's completely okay.",p:'Thanks for reading till here. No hard feelings, no explanation needed. Enjoy your holidays! 🤍',r:''}
+};
+
+function confetti(){
+  const bits = ['🌸','✨','🎉','🌷'];
+  for(let i = 0; i < 28; i++){
+    const s = document.createElement('span');
+    s.className = 'confetti';
+    s.textContent = bits[i % bits.length];
+    s.style.left = Math.random() * 95 + 'vw';
+    s.style.animationDelay = Math.random() + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4200);
+  }
+}
+
+document.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => {
+  const key = b.dataset.answer, end = endings[key];
+  $('endEmoji').textContent = end.e;
+  $('endTitle').textContent = end.t;
+  $('endText').textContent = end.p;
+  const list = Object.entries(picks).map(([q, a]) => q + ': ' + a).join('\n');
+  $('reply').value = end.r + (list ? '\n\nMy picks:\n' + list : '');
+  $('replyBox').hidden = key === 'no';
+  $('copied').textContent = '';
+  go('end');
+  if(key === 'yes') confetti();
+});
+
+$('copyBtn').onclick = async () => {
+  try{
+    await navigator.clipboard.writeText($('reply').value);
+    $('copied').textContent = 'Copied! ✅';
+  }catch(e){
+    $('reply').select();
+    $('copied').textContent = 'Text select ho gaya hai, long-press karke copy kar lo.';
+  }
+};
+
+const meows = ['Meow! (matlab: hi 👋)','Hum dance ke paise nahi lete. 💃','Itna tap? Treat kahan hai? 🐟','Billi approved: aapka tap solid hai. 😼','Monday ho ya holiday, hum nachenge. 🕺','Break chahiye... 3 second ka. Ho gaya. 😹'];
+let m = 0;
+document.querySelectorAll('.cat').forEach(c => c.onclick = () => { $('say').textContent = meows[m++ % meows.length]; });
+</script>
+</body>
+</html>
